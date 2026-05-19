@@ -1,0 +1,9 @@
+services:
+  api:
+    image: openresty/openresty:alpine
+    container_name: lua-rest-api
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./server:/opt/lua-rest-api:ro
+    command: ["/usr/local/openresty/bin/openresty", "-g", "daemon off;", "-p", "/opt/lua-rest-api", "-c", "/opt/lua-rest-api/nginx.conf"]
